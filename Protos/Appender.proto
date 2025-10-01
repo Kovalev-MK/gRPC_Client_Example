@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+option csharp_namespace = "gRPC_Client_Example";
+
+package append;
+
+service Appender{
+	rpc Strings (StringsRequest) returns (Result);
+	rpc Numbers (NumbersRequest) returns (Result);
+}
+
+message StringsRequest {
+	string firstString = 1;
+	string secondString = 2;
+}
+
+message NumbersRequest {
+	sint32 firstNumber = 1;
+	sint32 secondNumber = 2;
+}
+
+message Result {
+	string message = 1;
+}
